@@ -130,33 +130,40 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
     </div>
 
     <!-- Main Content -->
-    <main class="max-w-2xl mx-auto px-4 pt-4 space-y-6">
-      <!-- Warm Hero Section -->
-      <section class="rounded-3xl bg-gradient-to-br from-orange-600 via-orange-600 to-amber-600 text-white p-5 sm:p-6 shadow-sm">
-        <p class="text-[11px] font-bold uppercase tracking-widest text-orange-100">
-          Shahpur, Bhojpur • 10 AM – 10 PM
-        </p>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
-          Welcome to {restaurant.name}
+    <main class="max-w-2xl mx-auto px-4 pt-5 space-y-8">
+      <!-- Chulha Chowki-style Clean Hero Section -->
+      <section class="pt-2 pb-2">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#1a1d2b]">
+          Welcome To{' '}
+          <span class="text-[#9e1b32] underline decoration-[#9e1b32]/20 decoration-4 underline-offset-4">
+            {restaurant.name}
+          </span>
         </h1>
-        <p class="text-xs sm:text-sm text-orange-50 mt-2 leading-relaxed max-w-xl">
-          Freshly prepared Veg &amp; Non-Veg dishes, Momos, South Indian, Biryani &amp; Tandoori specials — made for family dinners, friend hangouts, and quick parcels.
+        <p class="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed max-w-lg">
+          Discover the perfect blend of authentic Indian flavors, Momos, South Indian &amp; Tandoori specials in the heart of Shahpur, Bhojpur.
         </p>
-        <div class="flex flex-wrap gap-2 mt-4">
+        <div class="mt-5 flex items-center gap-3">
           <a
             href="#menu-list"
-            class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-orange-700 hover:bg-orange-50 transition"
+            class="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-[#1a1d2b] bg-[#f3f4f6] shadow-[6px_6px_12px_#d1d5db,-6px_-6px_12px_#ffffff] hover:shadow-[inset_4px_4px_8px_#d1d5db,inset_-4px_-4px_8px_#ffffff] transition"
           >
-            Explore Menu ↓
+            Order Now
           </a>
           <a
             href={`${whatsappBase}?text=${encodeURIComponent('Namaste TripleTree Foodvillage, mujhe table/order ke baare mein puchna hai.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition"
+            class="inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-semibold text-white bg-[#9e1b32] hover:bg-[#821528] shadow-sm transition"
           >
-            💬 Order on WhatsApp
+            WhatsApp
           </a>
+        </div>
+        <div class="mt-6 flex justify-center">
+          <img
+            src="/images/indian-main.jpg"
+            alt="Signature Dish at TripleTree Foodvillage"
+            class="w-64 sm:w-72 h-52 sm:h-60 object-contain mix-blend-multiply drop-shadow-md"
+          />
         </div>
       </section>
 

@@ -1,0 +1,831 @@
+{
+  "restaurant": {
+    "name": "TripleTree Foodvillage",
+    "tagline": "Family Restaurant • Shahpur, Bhojpur",
+    "address": "Shankar Studio, Bus Stand, Main Road, Shahpur, Ishwarpura, Bihar 802165",
+    "hours": "10:00 AM – 10:00 PM (Mon–Sun)",
+    "primary_whatsapp": "918076772586",
+    "phones": [
+      "+91 80767 72586",
+      "+91 88511 44267"
+    ],
+    "subdomain_target": "tripletree.beudyami.com",
+    "party_policy": {
+      "min_order": 500,
+      "decoration_note": "Birthday Celebration Minimum Order ₹500/-. Decoration charge extra."
+    }
+  },
+  "categories": [
+    {
+      "id": "momos-rolls",
+      "name_en": "Momos, Rolls & Snacks",
+      "name_hi": "मोमोज, रोल्स और स्नैक्स"
+    },
+    {
+      "id": "chowmein-pizza",
+      "name_en": "Chowmein, Fried Rice & Pizza",
+      "name_hi": "चाऊमीन, फ्राइड राइस और पिज्जा"
+    },
+    {
+      "id": "south-indian",
+      "name_en": "South Indian",
+      "name_hi": "साउथ इंडियन"
+    },
+    {
+      "id": "indian-main",
+      "name_en": "Indian Main Course & Rice",
+      "name_hi": "इंडियन मेन कोर्स और राइस"
+    },
+    {
+      "id": "tandoori-breads",
+      "name_en": "Tandoori Items & Breads",
+      "name_hi": "तंदूरी और रोटी/नान"
+    },
+    {
+      "id": "non-veg",
+      "name_en": "Non-Veg Specials",
+      "name_hi": "नॉन-वेज स्पेशल"
+    },
+    {
+      "id": "beverages-desserts",
+      "name_en": "Cold Beverages & Desserts",
+      "name_hi": "कोल्ड ड्रिंक्स और डेज़र्ट"
+    }
+  ],
+  "items": [
+    {
+      "id": "cold-01",
+      "category": "beverages-desserts",
+      "name_en": "Ice Cream",
+      "name_hi": "आइसक्रीम",
+      "diet": "veg",
+      "half": null,
+      "full": 50
+    },
+    {
+      "id": "cold-02",
+      "category": "beverages-desserts",
+      "name_en": "Mocktail",
+      "name_hi": "मॉकटेल्स",
+      "diet": "veg",
+      "half": null,
+      "full": 70
+    },
+    {
+      "id": "cold-03",
+      "category": "beverages-desserts",
+      "name_en": "Cold Coffee",
+      "name_hi": "कोल्ड कॉफी",
+      "diet": "veg",
+      "half": null,
+      "full": 100
+    },
+    {
+      "id": "snack-01",
+      "category": "momos-rolls",
+      "name_en": "Bombay Vada Pav",
+      "name_hi": "बॉम्बे वड़ा पाव",
+      "diet": "veg",
+      "half": null,
+      "full": 30
+    },
+    {
+      "id": "snack-02",
+      "category": "momos-rolls",
+      "name_en": "Burger Cheese Slices",
+      "name_hi": "बर्गर चीज़ स्लाइस",
+      "diet": "veg",
+      "half": null,
+      "full": 50
+    },
+    {
+      "id": "snack-03",
+      "category": "momos-rolls",
+      "name_en": "Momos (8 pcs)",
+      "name_hi": "मोमोज (8 पीस)",
+      "diet": "veg",
+      "half": null,
+      "full": 60
+    },
+    {
+      "id": "snack-04",
+      "category": "momos-rolls",
+      "name_en": "Fry Momo",
+      "name_hi": "फ्राई मोमोज",
+      "diet": "veg",
+      "half": null,
+      "full": 70
+    },
+    {
+      "id": "snack-05",
+      "category": "momos-rolls",
+      "name_en": "Kurkure Momos",
+      "name_hi": "कुरकुरे मोमोज",
+      "diet": "veg",
+      "half": null,
+      "full": 100
+    },
+    {
+      "id": "snack-06",
+      "category": "momos-rolls",
+      "name_en": "Momos Manchurian (8 pcs)",
+      "name_hi": "मोमोज मंचूरियन (8 पीस)",
+      "diet": "veg",
+      "half": null,
+      "full": 120
+    },
+    {
+      "id": "snack-07",
+      "category": "momos-rolls",
+      "name_en": "French Fries",
+      "name_hi": "फ्रेंच फ्राइज़",
+      "diet": "veg",
+      "half": null,
+      "full": 60
+    },
+    {
+      "id": "snack-08",
+      "category": "momos-rolls",
+      "name_en": "Chilli Potato",
+      "name_hi": "चिली पोटैटो",
+      "diet": "veg",
+      "half": null,
+      "full": 110
+    },
+    {
+      "id": "snack-09",
+      "category": "momos-rolls",
+      "name_en": "Veg Rolls",
+      "name_hi": "वेज रोल",
+      "diet": "veg",
+      "half": null,
+      "full": 70
+    },
+    {
+      "id": "snack-10",
+      "category": "momos-rolls",
+      "name_en": "Spring Rolls",
+      "name_hi": "स्प्रिंग रोल",
+      "diet": "veg",
+      "half": null,
+      "full": 80
+    },
+    {
+      "id": "snack-11",
+      "category": "momos-rolls",
+      "name_en": "Paneer Roll",
+      "name_hi": "पनीर रोल",
+      "diet": "veg",
+      "half": null,
+      "full": 70
+    },
+    {
+      "id": "snack-12",
+      "category": "momos-rolls",
+      "name_en": "Lachha Paneer Roll",
+      "name_hi": "लच्छा पनीर रोल",
+      "diet": "veg",
+      "half": null,
+      "full": 90
+    },
+    {
+      "id": "snack-13",
+      "category": "momos-rolls",
+      "name_en": "Egg Roll",
+      "name_hi": "एग रोल",
+      "diet": "non-veg",
+      "half": null,
+      "full": 60
+    },
+    {
+      "id": "snack-14",
+      "category": "momos-rolls",
+      "name_en": "Lachha 2 Egg Roll",
+      "name_hi": "लच्छा डबल एग रोल",
+      "diet": "non-veg",
+      "half": null,
+      "full": 90
+    },
+    {
+      "id": "snack-15",
+      "category": "momos-rolls",
+      "name_en": "Chicken Roll",
+      "name_hi": "चिकन रोल",
+      "diet": "non-veg",
+      "half": null,
+      "full": 110
+    },
+    {
+      "id": "snack-16",
+      "category": "momos-rolls",
+      "name_en": "Lachha Chicken 2 Egg Roll",
+      "name_hi": "लच्छा चिकन डबल एग रोल",
+      "diet": "non-veg",
+      "half": null,
+      "full": 130
+    },
+    {
+      "id": "snack-17",
+      "category": "momos-rolls",
+      "name_en": "Double Bread Omelette",
+      "name_hi": "डबल ब्रेड ऑमलेट",
+      "diet": "non-veg",
+      "half": null,
+      "full": 70
+    },
+    {
+      "id": "snack-18",
+      "category": "momos-rolls",
+      "name_en": "Paneer Pakoda",
+      "name_hi": "पनीर पकोड़ा",
+      "diet": "veg",
+      "half": null,
+      "full": 160
+    },
+    {
+      "id": "snack-19",
+      "category": "momos-rolls",
+      "name_en": "Veg Manchow Soup",
+      "name_hi": "वेज मनचाऊ सूप",
+      "diet": "veg",
+      "half": null,
+      "full": 80
+    },
+    {
+      "id": "snack-20",
+      "category": "momos-rolls",
+      "name_en": "Chicken Soup",
+      "name_hi": "चिकन सूप",
+      "diet": "non-veg",
+      "half": null,
+      "full": 80
+    },
+    {
+      "id": "fast-01",
+      "category": "chowmein-pizza",
+      "name_en": "Chowmein Veg",
+      "name_hi": "वेज चाऊमीन",
+      "diet": "veg",
+      "half": 40,
+      "full": 80
+    },
+    {
+      "id": "fast-02",
+      "category": "chowmein-pizza",
+      "name_en": "Hakka Noodles",
+      "name_hi": "हक्का नूडल्स",
+      "diet": "veg",
+      "half": 60,
+      "full": 120
+    },
+    {
+      "id": "fast-03",
+      "category": "chowmein-pizza",
+      "name_en": "Paneer Chowmein",
+      "name_hi": "पनीर चाऊमीन",
+      "diet": "veg",
+      "half": 50,
+      "full": 100
+    },
+    {
+      "id": "fast-04",
+      "category": "chowmein-pizza",
+      "name_en": "Egg Chowmein",
+      "name_hi": "एग चाऊमीन",
+      "diet": "non-veg",
+      "half": 60,
+      "full": 100
+    },
+    {
+      "id": "fast-05",
+      "category": "chowmein-pizza",
+      "name_en": "Chicken Chowmein",
+      "name_hi": "चिकन चाऊमीन",
+      "diet": "non-veg",
+      "half": 70,
+      "full": 120
+    },
+    {
+      "id": "fast-06",
+      "category": "chowmein-pizza",
+      "name_en": "Onion Pizza",
+      "name_hi": "अनियन पिज्जा",
+      "diet": "veg",
+      "half": null,
+      "full": 100
+    },
+    {
+      "id": "fast-07",
+      "category": "chowmein-pizza",
+      "name_en": "Onion Tomato Pizza",
+      "name_hi": "अनियन टोमैटो पिज्जा",
+      "diet": "veg",
+      "half": null,
+      "full": 110
+    },
+    {
+      "id": "fast-08",
+      "category": "chowmein-pizza",
+      "name_en": "Paneer Pizza",
+      "name_hi": "पनीर पिज्जा",
+      "diet": "veg",
+      "half": null,
+      "full": 140
+    },
+    {
+      "id": "fast-09",
+      "category": "chowmein-pizza",
+      "name_en": "Chicken Pizza",
+      "name_hi": "चिकन पिज्जा",
+      "diet": "non-veg",
+      "half": null,
+      "full": 170
+    },
+    {
+      "id": "fast-10",
+      "category": "chowmein-pizza",
+      "name_en": "Chilli Paneer Pizza",
+      "name_hi": "चिली पनीर पिज्जा",
+      "diet": "veg",
+      "half": null,
+      "full": 180
+    },
+    {
+      "id": "fast-11",
+      "category": "chowmein-pizza",
+      "name_en": "Special Pizza",
+      "name_hi": "स्पेशल पिज्जा",
+      "diet": "veg",
+      "half": null,
+      "full": 200
+    },
+    {
+      "id": "fast-12",
+      "category": "chowmein-pizza",
+      "name_en": "Manchurian (8 pcs)",
+      "name_hi": "मंचूरियन (8 पीस)",
+      "diet": "veg",
+      "half": 100,
+      "full": 150
+    },
+    {
+      "id": "fast-13",
+      "category": "chowmein-pizza",
+      "name_en": "Fried Rice",
+      "name_hi": "फ्राइड राइस",
+      "diet": "veg",
+      "half": 70,
+      "full": 120
+    },
+    {
+      "id": "fast-14",
+      "category": "chowmein-pizza",
+      "name_en": "Paneer Fried Rice",
+      "name_hi": "पनीर फ्राइड राइस",
+      "diet": "veg",
+      "half": 100,
+      "full": 140
+    },
+    {
+      "id": "fast-15",
+      "category": "chowmein-pizza",
+      "name_en": "Chicken Fried Rice",
+      "name_hi": "चिकन फ्राइड राइस",
+      "diet": "non-veg",
+      "half": 120,
+      "full": 160
+    },
+    {
+      "id": "fast-16",
+      "category": "chowmein-pizza",
+      "name_en": "Mushroom Chilli",
+      "name_hi": "मशरूम चिली",
+      "diet": "veg",
+      "half": 150,
+      "full": 200
+    },
+    {
+      "id": "fast-17",
+      "category": "chowmein-pizza",
+      "name_en": "Paneer Chilli",
+      "name_hi": "पनीर चिली",
+      "diet": "veg",
+      "half": 120,
+      "full": 180
+    },
+    {
+      "id": "south-01",
+      "category": "south-indian",
+      "name_en": "Idli Sambar",
+      "name_hi": "इडली सांभर",
+      "diet": "veg",
+      "half": null,
+      "full": 80
+    },
+    {
+      "id": "south-02",
+      "category": "south-indian",
+      "name_en": "Plain Dosa",
+      "name_hi": "प्लेन डोसा",
+      "diet": "veg",
+      "half": null,
+      "full": 80
+    },
+    {
+      "id": "south-03",
+      "category": "south-indian",
+      "name_en": "Masala Dosa",
+      "name_hi": "मसाला डोसा",
+      "diet": "veg",
+      "half": null,
+      "full": 80
+    },
+    {
+      "id": "south-04",
+      "category": "south-indian",
+      "name_en": "Butter Masala Dosa",
+      "name_hi": "बटर मसाला डोसा",
+      "diet": "veg",
+      "half": null,
+      "full": 100
+    },
+    {
+      "id": "south-05",
+      "category": "south-indian",
+      "name_en": "Egg Dosa",
+      "name_hi": "एग डोसा",
+      "diet": "non-veg",
+      "half": null,
+      "full": 120
+    },
+    {
+      "id": "south-06",
+      "category": "south-indian",
+      "name_en": "Paneer Masala Dosa",
+      "name_hi": "पनीर मसाला डोसा",
+      "diet": "veg",
+      "half": null,
+      "full": 120
+    },
+    {
+      "id": "south-07",
+      "category": "south-indian",
+      "name_en": "Cheese Paneer Masala Dosa",
+      "name_hi": "चीज़ पनीर मसाला डोसा",
+      "diet": "veg",
+      "half": null,
+      "full": 140
+    },
+    {
+      "id": "south-08",
+      "category": "south-indian",
+      "name_en": "Rawa Masala Dosa",
+      "name_hi": "रवा मसाला डोसा",
+      "diet": "veg",
+      "half": null,
+      "full": 150
+    },
+    {
+      "id": "south-09",
+      "category": "south-indian",
+      "name_en": "Jini Dosa",
+      "name_hi": "जिनी डोसा",
+      "diet": "veg",
+      "half": null,
+      "full": 220
+    },
+    {
+      "id": "main-01",
+      "category": "indian-main",
+      "name_en": "Jeera Rice",
+      "name_hi": "जीरा राइस",
+      "diet": "veg",
+      "half": 40,
+      "full": 80
+    },
+    {
+      "id": "main-02",
+      "category": "indian-main",
+      "name_en": "Veg Biryani",
+      "name_hi": "वेज बिरयानी",
+      "diet": "veg",
+      "half": null,
+      "full": 120
+    },
+    {
+      "id": "main-03",
+      "category": "indian-main",
+      "name_en": "Tawa Roti & Butter",
+      "name_hi": "तवा बटर रोटी",
+      "diet": "veg",
+      "half": null,
+      "full": 10
+    },
+    {
+      "id": "main-04",
+      "category": "indian-main",
+      "name_en": "Kadai Paneer",
+      "name_hi": "कड़ाही पनीर",
+      "diet": "veg",
+      "half": 100,
+      "full": 160
+    },
+    {
+      "id": "main-05",
+      "category": "indian-main",
+      "name_en": "Matar Paneer",
+      "name_hi": "मटर पनीर",
+      "diet": "veg",
+      "half": 80,
+      "full": 140
+    },
+    {
+      "id": "main-06",
+      "category": "indian-main",
+      "name_en": "Masala Paneer",
+      "name_hi": "मसाला पनीर",
+      "diet": "veg",
+      "half": 100,
+      "full": 200
+    },
+    {
+      "id": "main-07",
+      "category": "indian-main",
+      "name_en": "Paneer Do Pyaza",
+      "name_hi": "पनीर दो प्याज़ा",
+      "diet": "veg",
+      "half": 90,
+      "full": 180
+    },
+    {
+      "id": "main-08",
+      "category": "indian-main",
+      "name_en": "Shahi Paneer",
+      "name_hi": "शाही पनीर",
+      "diet": "veg",
+      "half": 100,
+      "full": 200
+    },
+    {
+      "id": "main-09",
+      "category": "indian-main",
+      "name_en": "Mushroom Masala",
+      "name_hi": "मशरूम मसाला",
+      "diet": "veg",
+      "half": 100,
+      "full": 200
+    },
+    {
+      "id": "main-10",
+      "category": "indian-main",
+      "name_en": "Mix Veg",
+      "name_hi": "मिक्स वेज",
+      "diet": "veg",
+      "half": 80,
+      "full": 140
+    },
+    {
+      "id": "main-11",
+      "category": "indian-main",
+      "name_en": "Aloo Do Pyaza",
+      "name_hi": "आलू दो प्याज़ा",
+      "diet": "veg",
+      "half": 50,
+      "full": 80
+    },
+    {
+      "id": "main-12",
+      "category": "indian-main",
+      "name_en": "Chana Dal Tadka",
+      "name_hi": "चना दाल तड़का",
+      "diet": "veg",
+      "half": 50,
+      "full": 100
+    },
+    {
+      "id": "main-13",
+      "category": "indian-main",
+      "name_en": "Dal Makhani",
+      "name_hi": "दाल मखनी",
+      "diet": "veg",
+      "half": 90,
+      "full": 150
+    },
+    {
+      "id": "main-14",
+      "category": "indian-main",
+      "name_en": "Soya Chaap Masala",
+      "name_hi": "सोया चाप मसाला",
+      "diet": "veg",
+      "half": 90,
+      "full": 150
+    },
+    {
+      "id": "main-15",
+      "category": "indian-main",
+      "name_en": "Soya Chaap Lollipop",
+      "name_hi": "सोया चाप लॉलीपॉप",
+      "diet": "veg",
+      "half": null,
+      "full": 150
+    },
+    {
+      "id": "main-16",
+      "category": "indian-main",
+      "name_en": "Rajma Chawal",
+      "name_hi": "राजमा चावल",
+      "diet": "veg",
+      "half": null,
+      "full": 70
+    },
+    {
+      "id": "main-17",
+      "category": "indian-main",
+      "name_en": "Order Special Thali",
+      "name_hi": "स्पेशल थाली",
+      "diet": "veg",
+      "half": null,
+      "full": 140
+    },
+    {
+      "id": "tandoor-01",
+      "category": "tandoori-breads",
+      "name_en": "Tandoori Butter Roti",
+      "name_hi": "तंदूरी बटर रोटी",
+      "diet": "veg",
+      "half": null,
+      "full": 10
+    },
+    {
+      "id": "tandoor-02",
+      "category": "tandoori-breads",
+      "name_en": "Butter Naan",
+      "name_hi": "बटर नान",
+      "diet": "veg",
+      "half": null,
+      "full": 30
+    },
+    {
+      "id": "tandoor-03",
+      "category": "tandoori-breads",
+      "name_en": "Aloo Butter Naan",
+      "name_hi": "आलू बटर नान",
+      "diet": "veg",
+      "half": null,
+      "full": 40
+    },
+    {
+      "id": "tandoor-04",
+      "category": "tandoori-breads",
+      "name_en": "Garlic Naan",
+      "name_hi": "गार्लिक नान",
+      "diet": "veg",
+      "half": null,
+      "full": 40
+    },
+    {
+      "id": "tandoor-05",
+      "category": "tandoori-breads",
+      "name_en": "Lachha Paratha",
+      "name_hi": "लच्छा पराठा",
+      "diet": "veg",
+      "half": null,
+      "full": 30
+    },
+    {
+      "id": "tandoor-06",
+      "category": "tandoori-breads",
+      "name_en": "Paneer Butter Naan",
+      "name_hi": "पनीर बटर नान",
+      "diet": "veg",
+      "half": null,
+      "full": 60
+    },
+    {
+      "id": "tandoor-07",
+      "category": "tandoori-breads",
+      "name_en": "Tandoori Momo",
+      "name_hi": "तंदूरी मोमो",
+      "diet": "veg",
+      "half": null,
+      "full": 130
+    },
+    {
+      "id": "tandoor-08",
+      "category": "tandoori-breads",
+      "name_en": "Paneer Tikka (8 pcs)",
+      "name_hi": "पनीर टिक्का (8 पीस)",
+      "diet": "veg",
+      "half": null,
+      "full": 150
+    },
+    {
+      "id": "tandoor-09",
+      "category": "tandoori-breads",
+      "name_en": "Paneer Tikka Masala",
+      "name_hi": "पनीर टिक्का मसाला",
+      "diet": "veg",
+      "half": null,
+      "full": 190
+    },
+    {
+      "id": "tandoor-10",
+      "category": "tandoori-breads",
+      "name_en": "Chicken Tikka (8 pcs)",
+      "name_hi": "चिकन टिक्का (8 पीस)",
+      "diet": "non-veg",
+      "half": null,
+      "full": 170
+    },
+    {
+      "id": "nonveg-01",
+      "category": "non-veg",
+      "name_en": "Egg Curry",
+      "name_hi": "एग करी",
+      "diet": "non-veg",
+      "half": null,
+      "full": 120
+    },
+    {
+      "id": "nonveg-02",
+      "category": "non-veg",
+      "name_en": "Chicken Biryani (2 pcs)",
+      "name_hi": "चिकन बिरयानी (2 पीस)",
+      "diet": "non-veg",
+      "half": null,
+      "full": 180
+    },
+    {
+      "id": "nonveg-03",
+      "category": "non-veg",
+      "name_en": "Chicken Chilli (8 pcs)",
+      "name_hi": "चिकन चिली (8 पीस)",
+      "diet": "non-veg",
+      "half": null,
+      "full": 200
+    },
+    {
+      "id": "nonveg-04",
+      "category": "non-veg",
+      "name_en": "Chicken Handi (4 pcs)",
+      "name_hi": "चिकन हांडी (4 पीस)",
+      "diet": "non-veg",
+      "half": 150,
+      "full": 250
+    },
+    {
+      "id": "nonveg-05",
+      "category": "non-veg",
+      "name_en": "Kadai Chicken (4 pcs)",
+      "name_hi": "कड़ाही चिकन (4 पीस)",
+      "diet": "non-veg",
+      "half": 150,
+      "full": 250
+    },
+    {
+      "id": "nonveg-06",
+      "category": "non-veg",
+      "name_en": "Chicken Lollipop (6 pcs)",
+      "name_hi": "चिकन लॉलीपॉप (6 पीस)",
+      "diet": "non-veg",
+      "half": null,
+      "full": 260
+    },
+    {
+      "id": "nonveg-07",
+      "category": "non-veg",
+      "name_en": "Butter Masala Chicken",
+      "name_hi": "बटर मसाला चिकन",
+      "diet": "non-veg",
+      "half": 160,
+      "full": 280
+    },
+    {
+      "id": "nonveg-08",
+      "category": "non-veg",
+      "name_en": "Special Chicken Handi (4 pcs)",
+      "name_hi": "स्पेशल चिकन हांडी (4 पीस)",
+      "diet": "non-veg",
+      "half": null,
+      "full": 220
+    },
+    {
+      "id": "nonveg-09",
+      "category": "non-veg",
+      "name_en": "Special Mutton Handi (4 pcs)",
+      "name_hi": "स्पेशल मटन हांडी (4 पीस)",
+      "diet": "non-veg",
+      "half": null,
+      "full": 380
+    },
+    {
+      "id": "nonveg-10",
+      "category": "non-veg",
+      "name_en": "Champaran / Bulk Chicken Handi (1 Kg)",
+      "name_hi": "चिकन हांडी (1 किलो)",
+      "diet": "non-veg",
+      "half": null,
+      "full": 600
+    }
+  ]
+}

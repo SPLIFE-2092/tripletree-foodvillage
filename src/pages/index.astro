@@ -1,0 +1,794 @@
+---
+import '../styles/global.css';
+import menuData from '../data/menu.json';
+
+const { restaurant, categories, items } = menuData;
+const mapsUrl = 'https://maps.app.goo.gl/bdi5SUKNHrSY2SGcA';
+const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>TripleTree</title>
+    <meta
+      name="description"
+      content={`Digital Menu & WhatsApp Ordering for ${restaurant.name}, ${restaurant.address}. Open ${restaurant.hours}.`}
+    />
+    <meta name="theme-color" content="#ea580c" />
+  </head>
+  <body id="top" class="bg-stone-50 text-stone-900 antialiased pb-24">
+    <!-- 1. Top Header & Quick Icon Actions -->
+    <header class="bg-white border-b border-stone-100">
+      <div class="max-w-2xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <a
+            href={`tel:${restaurant.phones[0].replace(/\s+/g, '')}`}
+            aria-label="Call 80767 72586"
+            title="Call 80767 72586"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </a>
+          <a
+            href={`${whatsappBase}?text=${encodeURIComponent('Namaste TripleTree Foodvillage, mujhe menu/order ke baare mein jankari chahiye.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.4 1.3-1.94 1.38-.49.07-1.12.1-1.81-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.74-.86.94-1.15.19-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z" />
+            </svg>
+          </a>
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Google Maps Directions"
+            title="Google Maps Directions"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+            </svg>
+          </a>
+        </div>
+        <span
+          id="open-status-badge"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="open-status-text">Open</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- 2. Sticky Brand, Search, Filter & Language Bar -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-xs">
+      <div class="max-w-2xl mx-auto px-4 py-2.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <a
+            href="#top"
+            class="text-lg font-extrabold tracking-tight text-stone-900 hover:text-orange-600 transition"
+          >
+            {restaurant.name}
+          </a>
+        </div>
+        <!-- Search + Language Toggle -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">🔍</span>
+            <input
+              id="search-input"
+              type="search"
+              aria-label="Search dishes"
+              placeholder="Dish khojein... e.g. Paneer, Momos, Dosa"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-stone-100 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white"
+            />
+          </div>
+          <button
+            id="lang-toggle"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-bold border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 shrink-0 cursor-pointer"
+            aria-label="Toggle Language"
+          >
+            हिंदी / Hinglish
+          </button>
+        </div>
+
+        <!-- Results Count -->
+        <div class="flex items-center justify-end">
+          <span id="results-count" class="text-[11px] font-medium text-stone-500">
+            {items.length} dishes
+          </span>
+        </div>
+
+        <!-- Horizontal Scrollable Category Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="category-tabs">
+          {
+            categories.map((cat) => (
+              <button
+                type="button"
+                data-category={cat.id}
+                data-name-en={cat.name_en}
+                data-name-hi={cat.name_hi}
+                class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer"
+              >
+                {cat.name_en}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+      <!-- 4-Button Visual Offerings Grid -->
+      <section aria-label="Popular Offerings">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="offerings-grid">
+          <button
+            type="button"
+            data-offering-cat="momos-rolls"
+            class="offering-btn group bg-white hover:border-orange-400 border border-stone-200 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-2xs cursor-pointer transition"
+          >
+            <img src="/images/momos.png" alt="Momos & Snacks" class="w-16 h-16 object-contain mix-blend-multiply group-hover:scale-105 transition" loading="lazy" />
+            <span class="text-xs font-bold text-stone-900 mt-1.5">Momos &amp; Snacks</span>
+          </button>
+          <button
+            type="button"
+            data-offering-cat="indian-main"
+            class="offering-btn group bg-white hover:border-orange-400 border border-stone-200 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-2xs cursor-pointer transition"
+          >
+            <img src="/images/indian-main.jpg" alt="Indian Main & Naan" class="w-16 h-16 object-contain mix-blend-multiply group-hover:scale-105 transition" loading="lazy" />
+            <span class="text-xs font-bold text-stone-900 mt-1.5">Indian Main</span>
+          </button>
+          <button
+            type="button"
+            data-offering-cat="south-indian"
+            class="offering-btn group bg-white hover:border-orange-400 border border-stone-200 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-2xs cursor-pointer transition"
+          >
+            <img src="/images/south-indian.jpg" alt="South Indian Dosa" class="w-16 h-16 object-contain mix-blend-multiply group-hover:scale-105 transition" loading="lazy" />
+            <span class="text-xs font-bold text-stone-900 mt-1.5">South Indian</span>
+          </button>
+          <button
+            type="button"
+            data-offering-cat="non-veg"
+            class="offering-btn group bg-white hover:border-orange-400 border border-stone-200 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-2xs cursor-pointer transition"
+          >
+            <img src="/images/non-veg.jpg" alt="Non-Veg & Biryani" class="w-16 h-16 object-contain mix-blend-multiply group-hover:scale-105 transition" loading="lazy" />
+            <span class="text-xs font-bold text-stone-900 mt-1.5">Non-Veg &amp; Biryani</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Birthday & Family Party Banner -->
+      <section class="rounded-2xl bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img
+            src="/images/birthday-party.jpg"
+            alt="Birthday Celebration"
+            class="w-14 h-14 rounded-xl object-contain bg-white p-1 border border-orange-200 shrink-0"
+            loading="lazy"
+          />
+          <div class="min-w-0">
+            <p class="text-xs font-bold uppercase tracking-wider text-orange-700">
+              🎉 Birthday &amp; Family Party
+            </p>
+            <p class="text-sm font-semibold text-stone-900 mt-0.5">
+              {restaurant.party_policy.decoration_note}
+            </p>
+          </div>
+        </div>
+        <button
+          id="party-banner-btn"
+          type="button"
+          class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white cursor-pointer transition"
+        >
+          Party Inquiry →
+        </button>
+      </section>
+
+      <!-- 3. Menu List (Category Accordions) -->
+      <section id="menu-list" class="space-y-3" aria-label="Menu Items">
+        {
+          categories.map((cat, idx) => {
+            const catItems = items.filter((i) => i.category === cat.id);
+            return (
+              <details
+                class="category-accordion group bg-white rounded-2xl border border-stone-200 shadow-2xs overflow-hidden"
+                data-category={cat.id}
+                open={idx === 0}
+              >
+                <summary class="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none bg-stone-50/70 hover:bg-stone-100/80 transition list-none">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span
+                      class="cat-accordion-title text-sm font-extrabold text-stone-900 truncate"
+                      data-name-en={cat.name_en}
+                      data-name-hi={cat.name_hi}
+                    >
+                      {cat.name_en}
+                    </span>
+                    <span class="cat-accordion-count text-[11px] font-semibold text-stone-500 bg-white border border-stone-200 px-2 py-0.5 rounded-full shrink-0">
+                      {catItems.length}
+                    </span>
+                  </div>
+                  <svg
+                    class="w-4 h-4 text-stone-500 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </summary>
+
+                <div class="p-3 space-y-2.5 border-t border-stone-100">
+                  {catItems.map((item) => (
+                    <article
+                      class="menu-card bg-stone-50/50 rounded-xl border border-stone-200/80 p-3 flex items-center justify-between gap-3"
+                      data-id={item.id}
+                      data-category={item.category}
+                      data-diet={item.diet}
+                      data-name-en={item.name_en}
+                      data-name-hi={item.name_hi}
+                      data-half={item.half ?? ''}
+                      data-full={item.full}
+                    >
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                          {item.diet === 'veg' ? (
+                            <span
+                              class="w-3.5 h-3.5 rounded-xs border border-emerald-600 flex items-center justify-center shrink-0"
+                              title="Veg"
+                            >
+                              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                            </span>
+                          ) : (
+                            <span
+                              class="w-3.5 h-3.5 rounded-xs border border-red-600 flex items-center justify-center shrink-0"
+                              title="Non-Veg"
+                            >
+                              <span class="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-b-[6px] border-b-red-600"></span>
+                            </span>
+                          )}
+                          <h2 class="dish-title text-sm font-bold text-stone-900 truncate">
+                            {item.name_en}
+                          </h2>
+                        </div>
+                        <p class="text-[11px] text-stone-500 mt-0.5 pl-5.5">
+                          {item.half !== null ? `Half ₹${item.half} • Full ₹${item.full}` : `Full ₹${item.full}`}
+                        </p>
+                      </div>
+
+                      <!-- Direct Half / Full Add Controls -->
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        {item.half !== null && (
+                          <div class="portion-ctrl" data-item-id={item.id} data-portion="half" data-price={item.half}>
+                            <button
+                              type="button"
+                              class="add-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 cursor-pointer"
+                            >
+                              Half ₹{item.half} +
+                            </button>
+                          </div>
+                        )}
+                        <div class="portion-ctrl" data-item-id={item.id} data-portion="full" data-price={item.full}>
+                          <button
+                            type="button"
+                            class="add-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white cursor-pointer"
+                          >
+                            {item.half !== null ? `Full ₹${item.full} +` : `₹${item.full} +`}
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </details>
+            );
+          })
+        }
+      </section>
+
+      <div id="empty-state" class="hidden text-center py-10 text-stone-500 text-sm">
+        Koi dish nahi mili. Filter clear karke dobara dekhein.
+      </div>
+
+      <!-- Compact Location Map -->
+      <section class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-2xs" aria-label="Restaurant Location">
+        <div class="px-3.5 py-2 border-b border-stone-100 flex items-center justify-between">
+          <span class="text-xs font-bold text-stone-800 inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-orange-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+            </svg>
+            Location — Shahpur, Bhojpur
+          </span>
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] font-semibold text-orange-700 hover:underline"
+          >
+            Open in Maps →
+          </a>
+        </div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3598.1672071871403!2d84.3995418!3d25.599359500000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399283007862d4ad%3A0x17421f0b6b2b78fb!2sTripleTree%20Foodvillage!5e0!3m2!1sen!2sin!4v1796987680811!5m2!1sen!2sin"
+          class="w-full h-44 border-0 block"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="TripleTree Foodvillage Google Map"
+        ></iframe>
+      </section>
+    </main>
+
+    <!-- 6. Footer Attribution -->
+    <footer class="max-w-2xl mx-auto px-4 py-8 text-center text-xs text-stone-500">
+      Digital Menu &amp; Website by
+      <a
+        href={`${whatsappBase}?text=${encodeURIComponent('Hi, mujhe apni dukan ke liye digital menu website banwani hai.')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-stone-700 underline decoration-stone-300"
+      >
+        ClickSP / beUdyami
+      </a>
+      • Apni dukan ki website banwane ke liye WhatsApp karein
+    </footer>
+
+    <!-- 5. Sticky Bottom Hisaab Bar -->
+    <div
+      id="hisaab-bar"
+      class="hidden fixed bottom-0 inset-x-0 z-40 bg-stone-900 text-white border-t border-stone-800 shadow-lg"
+    >
+      <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <p id="hisaab-summary" class="text-sm font-bold">0 Items | Total: ₹0</p>
+          <p class="text-[11px] text-stone-400">No hidden fees • Direct WhatsApp order</p>
+        </div>
+        <button
+          id="open-drawer-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white cursor-pointer transition"
+        >
+          Bill Dekhein →
+        </button>
+      </div>
+    </div>
+
+    <!-- Checkout Drawer -->
+    <div id="checkout-drawer" class="hidden fixed inset-0 z-50">
+      <div id="drawer-backdrop" class="absolute inset-0 bg-black/50"></div>
+      <div class="absolute inset-x-0 bottom-0 max-w-2xl mx-auto bg-white rounded-t-3xl max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+          <h3 class="text-base font-extrabold text-stone-900">Aapka Bill (Hisaab)</h3>
+          <button
+            id="close-drawer-btn"
+            type="button"
+            class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="drawer-items" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-stone-200 text-sm font-extrabold">
+          <span>Total Amount</span>
+          <span id="drawer-total">₹0</span>
+        </div>
+
+        <!-- Order Mode -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-stone-700">Order Mode</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="order-mode-group">
+            <button type="button" data-mode="dine-in" class="mode-btn active px-2.5 py-2 rounded-xl text-xs font-semibold border border-orange-600 bg-orange-50 text-orange-800 cursor-pointer">
+              🍽️ Dine-In
+            </button>
+            <button type="button" data-mode="takeaway" class="mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 cursor-pointer">
+              🛍️ Takeaway
+            </button>
+            <button type="button" data-mode="delivery" class="mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 cursor-pointer">
+              🛵 Delivery
+            </button>
+            <button type="button" data-mode="party" class="mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 cursor-pointer">
+              🎉 Birthday Party
+            </button>
+          </div>
+        </div>
+
+        <!-- Customer Name -->
+        <div class="space-y-1">
+          <label for="customer-name" class="block text-xs font-bold text-stone-700">
+            Aapka Naam <span class="text-red-600">*</span>
+          </label>
+          <input
+            id="customer-name"
+            type="text"
+            placeholder="e.g. Rahul Kumar"
+            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+        </div>
+
+        <!-- Landmark / Arrival Time -->
+        <div class="space-y-1">
+          <label for="customer-note" class="block text-xs font-bold text-stone-700">
+            Landmark / Mohalla ya Arrival Time
+          </label>
+          <input
+            id="customer-note"
+            type="text"
+            placeholder="e.g. Near Bus Stand / 7:30 PM"
+            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+        </div>
+
+        <!-- Party Decoration Option -->
+        <div id="party-options" class="hidden space-y-2 bg-orange-50 border border-orange-200 rounded-xl p-3">
+          <label class="flex items-center gap-2 text-xs font-semibold text-stone-800 cursor-pointer">
+            <input id="decoration-needed" type="checkbox" class="rounded text-orange-600" />
+            <span>Decoration Needed? (Extra charge)</span>
+          </label>
+          <p id="party-min-warning" class="hidden text-xs font-semibold text-red-600">
+            ⚠️ Birthday Party ke liye minimum order ₹500 hona chahiye.
+          </p>
+        </div>
+
+        <p class="text-[11px] text-stone-500">
+          ℹ️ Packing / home delivery charge call ya WhatsApp par confirm honge.
+        </p>
+
+        <p id="form-error" class="hidden text-xs font-semibold text-red-600"></p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button
+            id="whatsapp-order-btn"
+            type="button"
+            class="flex-1 py-3 px-4 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer transition"
+          >
+            💬 WhatsApp Par Order Bhejein
+          </button>
+          <a
+            href={`tel:${restaurant.phones[0].replace(/\s+/g, '')}`}
+            class="py-3 px-4 rounded-xl text-sm font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 text-center transition"
+          >
+            📞 Direct Call Karein
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script define:vars={{ whatsappBase, items }}>
+      // Live IST Open/Closed status (10 AM - 10 PM)
+      function updateOpenStatus() {
+        const now = new Date();
+        const istOffset = 330; // +05:30 in minutes
+        const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+        const ist = new Date(utc + istOffset * 60000);
+        const hour = ist.getHours();
+        const isOpen = hour >= 10 && hour < 22;
+        const badge = document.getElementById('open-status-badge');
+        const text = document.getElementById('open-status-text');
+        if (badge && text) {
+          if (isOpen) {
+            text.textContent = 'Open Now (10 AM – 10 PM)';
+          } else {
+            badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200 shrink-0';
+            text.textContent = 'Closed Now • Opens 10 AM';
+          }
+        }
+      }
+      updateOpenStatus();
+
+      // State
+      const itemMap = new Map(items.map((i) => [i.id, i]));
+      let cart = JSON.parse(localStorage.getItem('tripletree_cart') || '{}');
+      let lang = 'hinglish';
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let orderMode = 'dine-in';
+
+      const cards = Array.from(document.querySelectorAll('.menu-card'));
+      const hisaabBar = document.getElementById('hisaab-bar');
+      const hisaabSummary = document.getElementById('hisaab-summary');
+      const drawer = document.getElementById('checkout-drawer');
+      const drawerItems = document.getElementById('drawer-items');
+      const drawerTotal = document.getElementById('drawer-total');
+
+      function saveCart() {
+        localStorage.setItem('tripletree_cart', JSON.stringify(cart));
+      }
+
+      function getCartTotals() {
+        let totalItems = 0;
+        let subtotal = 0;
+        for (const [key, qty] of Object.entries(cart)) {
+          if (qty <= 0) continue;
+          const [id, portion] = key.split('__');
+          const item = itemMap.get(id);
+          if (!item) continue;
+          const price = portion === 'half' ? item.half : item.full;
+          totalItems += qty;
+          subtotal += price * qty;
+        }
+        return { totalItems, subtotal };
+      }
+
+      function renderCartUI() {
+        const { totalItems, subtotal } = getCartTotals();
+        if (totalItems > 0) {
+          hisaabBar.classList.remove('hidden');
+          hisaabSummary.textContent = `${totalItems} Item${totalItems > 1 ? 's' : ''} | Total: ₹${subtotal}`;
+        } else {
+          hisaabBar.classList.add('hidden');
+        }
+        drawerTotal.textContent = `₹${subtotal}`;
+
+        // Update card buttons
+        document.querySelectorAll('.portion-ctrl').forEach((ctrl) => {
+          const id = ctrl.dataset.itemId;
+          const portion = ctrl.dataset.portion;
+          const price = ctrl.dataset.price;
+          const key = `${id}__${portion}`;
+          const qty = cart[key] || 0;
+          if (qty > 0) {
+            ctrl.innerHTML = `
+              <div class="inline-flex items-center gap-1.5 bg-orange-600 text-white rounded-xl px-2 py-1 text-xs font-bold">
+                <button type="button" class="dec-btn px-1 cursor-pointer" data-key="${key}">−</button>
+                <span>${qty}</span>
+                <button type="button" class="inc-btn px-1 cursor-pointer" data-key="${key}">+</button>
+              </div>
+            `;
+          } else {
+            const label = portion === 'half' ? `Half ₹${price} +` : (itemMap.get(id)?.half !== null ? `Full ₹${price} +` : `₹${price} +`);
+            const cls = portion === 'half'
+              ? 'add-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 cursor-pointer'
+              : 'add-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white cursor-pointer';
+            ctrl.innerHTML = `<button type="button" class="${cls}">${label}</button>`;
+          }
+        });
+
+        // Update drawer list
+        drawerItems.innerHTML = '';
+        for (const [key, qty] of Object.entries(cart)) {
+          if (qty <= 0) continue;
+          const [id, portion] = key.split('__');
+          const item = itemMap.get(id);
+          if (!item) continue;
+          const price = portion === 'half' ? item.half : item.full;
+          const name = lang === 'hindi' ? item.name_hi : item.name_en;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 text-xs bg-stone-50 p-2.5 rounded-xl border border-stone-200';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <p class="font-bold text-stone-900 truncate">${name} (${portion.toUpperCase()})</p>
+              <p class="text-stone-500">₹${price} × ${qty} = ₹${price * qty}</p>
+            </div>
+            <div class="inline-flex items-center gap-2 bg-white border border-stone-300 rounded-lg px-2 py-1 font-bold">
+              <button type="button" class="dec-btn cursor-pointer" data-key="${key}">−</button>
+              <span>${qty}</span>
+              <button type="button" class="inc-btn cursor-pointer" data-key="${key}">+</button>
+            </div>
+          `;
+          drawerItems.appendChild(row);
+        }
+
+        // Party minimum warning
+        const partyWarn = document.getElementById('party-min-warning');
+        if (orderMode === 'party' && subtotal < 500) {
+          partyWarn.classList.remove('hidden');
+        } else {
+          partyWarn.classList.add('hidden');
+        }
+      }
+
+      // Event delegation for add/inc/dec
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLElement)) return;
+
+        if (target.classList.contains('add-btn')) {
+          const ctrl = target.closest('.portion-ctrl');
+          if (!ctrl) return;
+          const key = `${ctrl.dataset.itemId}__${ctrl.dataset.portion}`;
+          cart[key] = (cart[key] || 0) + 1;
+          saveCart();
+          renderCartUI();
+        } else if (target.classList.contains('inc-btn')) {
+          const key = target.dataset.key;
+          if (!key) return;
+          cart[key] = (cart[key] || 0) + 1;
+          saveCart();
+          renderCartUI();
+        } else if (target.classList.contains('dec-btn')) {
+          const key = target.dataset.key;
+          if (!key) return;
+          cart[key] = Math.max(0, (cart[key] || 0) - 1);
+          if (cart[key] === 0) delete cart[key];
+          saveCart();
+          renderCartUI();
+        }
+      });
+
+      function applyFilters() {
+        let visible = 0;
+        const q = searchQuery.trim().toLowerCase();
+        const accordions = document.querySelectorAll('.category-accordion');
+
+        accordions.forEach((acc) => {
+          const accCat = acc.dataset.category;
+          const accCards = acc.querySelectorAll('.menu-card');
+          let accVisible = 0;
+
+          accCards.forEach((card) => {
+            const cat = card.dataset.category;
+            const nameEn = (card.dataset.nameEn || '').toLowerCase();
+            const nameHi = (card.dataset.nameHi || '').toLowerCase();
+
+            const matchCat = activeCategory === 'all' || cat === activeCategory;
+            const matchSearch = !q || nameEn.includes(q) || nameHi.includes(q);
+
+            const show = matchCat && matchSearch;
+            card.classList.toggle('hidden', !show);
+            if (show) {
+              visible++;
+              accVisible++;
+            }
+          });
+
+          acc.classList.toggle('hidden', accVisible === 0);
+          const countEl = acc.querySelector('.cat-accordion-count');
+          if (countEl) countEl.textContent = String(accVisible);
+
+          if (accVisible > 0 && (q || activeCategory === accCat)) {
+            acc.open = true;
+          }
+        });
+
+        document.getElementById('results-count').textContent = `${visible} dishes`;
+        document.getElementById('empty-state').classList.toggle('hidden', visible > 0);
+      }
+
+      // Filter listeners
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('category-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        selectCategory(btn.dataset.category);
+      });
+
+      document.getElementById('offerings-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.offering-btn');
+        if (!btn) return;
+        selectCategory(btn.dataset.offeringCat);
+        document.getElementById('menu-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      function selectCategory(catId) {
+        activeCategory = catId;
+        document.querySelectorAll('.cat-pill').forEach((p) => {
+          const isActive = p.dataset.category === catId;
+          p.classList.toggle('bg-orange-600', isActive);
+          p.classList.toggle('text-white', isActive);
+          p.classList.toggle('bg-stone-100', !isActive);
+          p.classList.toggle('text-stone-700', !isActive);
+        });
+        applyFilters();
+      }
+
+      // Language toggle
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        lang = lang === 'hinglish' ? 'hindi' : 'hinglish';
+        cards.forEach((card) => {
+          const title = card.querySelector('.dish-title');
+          if (title) {
+            title.textContent = lang === 'hindi' ? card.dataset.nameHi : card.dataset.nameEn;
+          }
+        });
+        document.querySelectorAll('.cat-pill[data-name-en]').forEach((pill) => {
+          pill.textContent = lang === 'hindi' ? pill.dataset.nameHi : pill.dataset.nameEn;
+        });
+        document.querySelectorAll('.cat-accordion-title').forEach((title) => {
+          title.textContent = lang === 'hindi' ? title.dataset.nameHi : title.dataset.nameEn;
+        });
+        renderCartUI();
+      });
+
+      // Drawer open/close
+      function openDrawer(mode) {
+        if (mode) setOrderMode(mode);
+        drawer.classList.remove('hidden');
+        renderCartUI();
+      }
+      function closeDrawer() {
+        drawer.classList.add('hidden');
+      }
+      document.getElementById('open-drawer-btn').addEventListener('click', () => openDrawer());
+      document.getElementById('party-banner-btn').addEventListener('click', () => openDrawer('party'));
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+
+      function setOrderMode(mode) {
+        orderMode = mode;
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          const active = b.dataset.mode === mode;
+          b.classList.toggle('border-orange-600', active);
+          b.classList.toggle('bg-orange-50', active);
+          b.classList.toggle('text-orange-800', active);
+          b.classList.toggle('border-stone-200', !active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-stone-700', !active);
+        });
+        document.getElementById('party-options').classList.toggle('hidden', mode !== 'party');
+        renderCartUI();
+      }
+
+      document.getElementById('order-mode-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('.mode-btn');
+        if (btn) setOrderMode(btn.dataset.mode);
+      });
+
+      // WhatsApp Dispatch
+      document.getElementById('whatsapp-order-btn').addEventListener('click', () => {
+        const name = document.getElementById('customer-name').value.trim();
+        const note = document.getElementById('customer-note').value.trim();
+        const err = document.getElementById('form-error');
+        const { totalItems, subtotal } = getCartTotals();
+
+        if (!name) {
+          err.textContent = 'Kripya apna naam likhein.';
+          err.classList.remove('hidden');
+          return;
+        }
+        if ((orderMode === 'delivery' || orderMode === 'takeaway') && !note) {
+          err.textContent = 'Delivery/Takeaway ke liye Landmark ya Arrival Time likhein.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+
+        const lines = ['*New Order — TripleTree Foodvillage*', `Mode: ${orderMode.toUpperCase()}`, `Name: ${name}`];
+        if (note) lines.push(`Landmark/Time: ${note}`);
+        if (orderMode === 'party') {
+          const deco = document.getElementById('decoration-needed').checked;
+          lines.push(`Decoration Needed: ${deco ? 'Yes' : 'No'}`);
+        }
+        lines.push('', '*Items:*');
+        for (const [key, qty] of Object.entries(cart)) {
+          if (qty <= 0) continue;
+          const [id, portion] = key.split('__');
+          const item = itemMap.get(id);
+          if (!item) continue;
+          const price = portion === 'half' ? item.half : item.full;
+          lines.push(`• ${item.name_en} (${portion}) × ${qty} = ₹${price * qty}`);
+        }
+        lines.push('', `*Total (${totalItems} items): ₹${subtotal}*`);
+
+        const url = `${whatsappBase}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // Initial render
+      renderCartUI();
+    </script>
+  </body>
+</html>

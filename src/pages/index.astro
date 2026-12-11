@@ -513,6 +513,19 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           />
         </div>
 
+        <!-- Table Number (Optional) -->
+        <div class="space-y-1">
+          <label for="table-number" class="block text-xs font-bold text-stone-700">
+            Table Number <span class="text-stone-400 font-normal">(Optional)</span>
+          </label>
+          <input
+            id="table-number"
+            type="text"
+            placeholder="e.g. Table 4"
+            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+        </div>
+
         <!-- Landmark / Arrival Time -->
         <div class="space-y-1">
           <label for="customer-note" class="block text-xs font-bold text-stone-700">
@@ -850,6 +863,7 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       // WhatsApp Dispatch
       document.getElementById('whatsapp-order-btn').addEventListener('click', () => {
         const name = document.getElementById('customer-name').value.trim();
+        const tableNo = document.getElementById('table-number').value.trim();
         const note = document.getElementById('customer-note').value.trim();
         const err = document.getElementById('form-error');
         const { totalItems, subtotal } = getCartTotals();
@@ -867,6 +881,7 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         err.classList.add('hidden');
 
         const lines = ['*New Order — TripleTree Foodvillage*', `Mode: ${orderMode.toUpperCase()}`, `Name: ${name}`];
+        if (tableNo) lines.push(`Table No: ${tableNo}`);
         if (note) lines.push(`Landmark/Time: ${note}`);
         if (orderMode === 'party') {
           const deco = document.getElementById('decoration-needed').checked;

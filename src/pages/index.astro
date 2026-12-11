@@ -499,41 +499,21 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       • Apni dukan ki website banwane ke liye WhatsApp karein
     </footer>
 
-    <!-- Floating Draggable Cart Button -->
+    <!-- Floating Draggable Cart Button (Primary Cart Trigger) -->
     <button
       id="nav-cart-btn"
       type="button"
       aria-label="View Cart"
-      class="hidden fixed bottom-20 right-4 z-50 items-center gap-2 px-4 py-3 rounded-full text-sm font-extrabold bg-[#1a1d2b] text-white border-2 border-white shadow-xl cursor-grab active:cursor-grabbing select-none touch-none"
+      class="hidden fixed bottom-5 right-4 z-50 items-center gap-2 px-4 py-3 rounded-full text-sm font-extrabold bg-[#1a1d2b] text-white border-2 border-white shadow-xl cursor-grab active:cursor-grabbing select-none touch-none"
     >
       <svg class="w-5 h-5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="9" cy="21" r="1" />
         <circle cx="20" cy="21" r="1" />
         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
       </svg>
-      <span>Cart</span>
+      <span id="nav-cart-total">₹0</span>
       <span id="nav-cart-count" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white">0</span>
     </button>
-
-    <!-- 5. Sticky Bottom Hisaab Bar -->
-    <div
-      id="hisaab-bar"
-      class="hidden fixed bottom-0 inset-x-0 z-40 bg-stone-900 text-white border-t border-stone-800 shadow-lg"
-    >
-      <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <div>
-          <p id="hisaab-summary" class="text-sm font-bold">0 Items | Total: ₹0</p>
-          <p class="text-[11px] text-stone-400">No hidden fees • Direct WhatsApp order</p>
-        </div>
-        <button
-          id="open-drawer-btn"
-          type="button"
-          class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white cursor-pointer transition"
-        >
-          Bill Dekhein →
-        </button>
-      </div>
-    </div>
 
     <!-- Checkout Drawer -->
     <div id="checkout-drawer" class="hidden fixed inset-0 z-50">
@@ -692,6 +672,20 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       .marquee-card {
         will-change: transform;
       }
+      @keyframes slideUp {
+        from { transform: translateY(24px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      @keyframes popIn {
+        from { transform: scale(0.94); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+      }
+      #checkout-drawer:not(.hidden) > div:last-child {
+        animation: slideUp 0.22s ease-out;
+      }
+      #dish-lightbox:not(.hidden) > div:last-child {
+        animation: popIn 0.18s ease-out;
+      }
     </style>
 
     <script define:vars={{ whatsappBase, items }}>
@@ -725,8 +719,6 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       let orderMode = 'dine-in';
 
       const cards = Array.from(document.querySelectorAll('.menu-card'));
-      const hisaabBar = document.getElementById('hisaab-bar');
-      const hisaabSummary = document.getElementById('hisaab-summary');
       const drawer = document.getElementById('checkout-drawer');
       const drawerItems = document.getElementById('drawer-items');
       const drawerTotal = document.getElementById('drawer-total');
@@ -754,14 +746,13 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         const { totalItems, subtotal } = getCartTotals();
         const navCartBtn = document.getElementById('nav-cart-btn');
         const navCartCount = document.getElementById('nav-cart-count');
+        const navCartTotal = document.getElementById('nav-cart-total');
         if (totalItems > 0) {
-          hisaabBar.classList.remove('hidden');
-          hisaabSummary.textContent = `${totalItems} Item${totalItems > 1 ? 's' : ''} | Total: ₹${subtotal}`;
           navCartBtn?.classList.remove('hidden');
           navCartBtn?.classList.add('inline-flex');
           if (navCartCount) navCartCount.textContent = String(totalItems);
+          if (navCartTotal) navCartTotal.textContent = `₹${subtotal}`;
         } else {
-          hisaabBar.classList.add('hidden');
           navCartBtn?.classList.add('hidden');
           navCartBtn?.classList.remove('inline-flex');
         }
@@ -962,8 +953,6 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       function closeDrawer() {
         drawer.classList.add('hidden');
       }
-      document.getElementById('open-drawer-btn').addEventListener('click', () => openDrawer());
-
       // Draggable + clickable Floating Cart Button
       const floatCartBtn = document.getElementById('nav-cart-btn');
       if (floatCartBtn) {

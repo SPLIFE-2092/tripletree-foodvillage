@@ -260,34 +260,97 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         Koi dish nahi mili. Filter clear karke dobara dekhein.
       </div>
 
-      <!-- Signature Food Carousel (Chulha Chowki style) -->
+      <!-- Signature Food Carousel -->
       <section class="space-y-3" aria-label="Signature Dishes Carousel">
         <div class="flex items-center justify-between px-1">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-stone-500">
-            Signature Dishes
-          </h2>
-          <span class="text-[11px] text-stone-400">Swipe →</span>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#9e1b32]">
+              Signature Dishes
+            </h2>
+            <p class="text-sm font-extrabold text-[#1a1d2b]">Most Loved in Shahpur</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="carousel-prev"
+              type="button"
+              aria-label="Previous dishes"
+              class="w-7 h-7 rounded-full bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 flex items-center justify-center text-xs font-bold cursor-pointer shadow-2xs"
+            >
+              ‹
+            </button>
+            <button
+              id="carousel-next"
+              type="button"
+              aria-label="Next dishes"
+              class="w-7 h-7 rounded-full bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 flex items-center justify-center text-xs font-bold cursor-pointer shadow-2xs"
+            >
+              ›
+            </button>
+          </div>
         </div>
-        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2">
-          <div class="snap-start shrink-0 w-44 bg-white rounded-2xl border border-stone-200 p-3 shadow-2xs flex flex-col items-center text-center">
-            <img src="/images/momos.png" alt="Steamed Momos" class="w-28 h-24 object-contain mix-blend-multiply" loading="lazy" />
-            <p class="text-xs font-bold text-stone-900 mt-2">Momos (8 pcs)</p>
-            <p class="text-[11px] font-semibold text-[#9e1b32]">₹60</p>
+
+        <div
+          id="food-carousel"
+          class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 scroll-smooth no-scrollbar"
+        >
+          <div class="snap-start shrink-0 w-48 bg-white rounded-2xl border border-stone-200/90 p-3.5 shadow-xs flex flex-col justify-between">
+            <div class="bg-[#f8f9fa] rounded-xl p-2 flex items-center justify-center h-28">
+              <img src="/images/momos.png" alt="Steamed Momos" class="w-28 h-24 object-contain mix-blend-multiply" loading="lazy" />
+            </div>
+            <div class="mt-2.5">
+              <p class="text-xs font-extrabold text-[#1a1d2b] truncate">Momos (8 pcs)</p>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs font-bold text-[#9e1b32]">₹60</span>
+                <button type="button" class="add-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#9e1b32] hover:bg-[#821528] text-white cursor-pointer" data-carousel-add="snack-03">
+                  Add +
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="snap-start shrink-0 w-44 bg-white rounded-2xl border border-stone-200 p-3 shadow-2xs flex flex-col items-center text-center">
-            <img src="/images/indian-main.jpg" alt="Kadai Paneer & Naan" class="w-28 h-24 object-contain mix-blend-multiply" loading="lazy" />
-            <p class="text-xs font-bold text-stone-900 mt-2">Kadai Paneer</p>
-            <p class="text-[11px] font-semibold text-[#9e1b32]">Half ₹100 • Full ₹160</p>
+
+          <div class="snap-start shrink-0 w-48 bg-white rounded-2xl border border-stone-200/90 p-3.5 shadow-xs flex flex-col justify-between">
+            <div class="bg-[#f8f9fa] rounded-xl p-2 flex items-center justify-center h-28">
+              <img src="/images/indian-main.jpg" alt="Kadai Paneer" class="w-28 h-24 object-contain mix-blend-multiply" loading="lazy" />
+            </div>
+            <div class="mt-2.5">
+              <p class="text-xs font-extrabold text-[#1a1d2b] truncate">Kadai Paneer</p>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs font-bold text-[#9e1b32]">₹100 / ₹160</span>
+                <button type="button" class="add-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#9e1b32] hover:bg-[#821528] text-white cursor-pointer" data-carousel-add="main-04">
+                  Add +
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="snap-start shrink-0 w-44 bg-white rounded-2xl border border-stone-200 p-3 shadow-2xs flex flex-col items-center text-center">
-            <img src="/images/south-indian.jpg" alt="Masala Dosa" class="w-28 h-24 object-contain mix-blend-multiply" loading="lazy" />
-            <p class="text-xs font-bold text-stone-900 mt-2">Masala Dosa</p>
-            <p class="text-[11px] font-semibold text-[#9e1b32]">₹80</p>
+
+          <div class="snap-start shrink-0 w-48 bg-white rounded-2xl border border-stone-200/90 p-3.5 shadow-xs flex flex-col justify-between">
+            <div class="bg-[#f8f9fa] rounded-xl p-2 flex items-center justify-center h-28">
+              <img src="/images/south-indian.jpg" alt="Masala Dosa" class="w-28 h-24 object-contain mix-blend-multiply" loading="lazy" />
+            </div>
+            <div class="mt-2.5">
+              <p class="text-xs font-extrabold text-[#1a1d2b] truncate">Masala Dosa</p>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs font-bold text-[#9e1b32]">₹80</span>
+                <button type="button" class="add-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#9e1b32] hover:bg-[#821528] text-white cursor-pointer" data-carousel-add="south-03">
+                  Add +
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="snap-start shrink-0 w-44 bg-white rounded-2xl border border-stone-200 p-3 shadow-2xs flex flex-col items-center text-center">
-            <img src="/images/non-veg.jpg" alt="Chicken Biryani" class="w-28 h-24 object-contain mix-blend-multiply" loading="lazy" />
-            <p class="text-xs font-bold text-stone-900 mt-2">Chicken Biryani</p>
-            <p class="text-[11px] font-semibold text-[#9e1b32]">₹180</p>
+
+          <div class="snap-start shrink-0 w-48 bg-white rounded-2xl border border-stone-200/90 p-3.5 shadow-xs flex flex-col justify-between">
+            <div class="bg-[#f8f9fa] rounded-xl p-2 flex items-center justify-center h-28">
+              <img src="/images/non-veg.jpg" alt="Chicken Biryani" class="w-28 h-24 object-contain mix-blend-multiply" loading="lazy" />
+            </div>
+            <div class="mt-2.5">
+              <p class="text-xs font-extrabold text-[#1a1d2b] truncate">Chicken Biryani</p>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-xs font-bold text-[#9e1b32]">₹180</span>
+                <button type="button" class="add-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#9e1b32] hover:bg-[#821528] text-white cursor-pointer" data-carousel-add="nonveg-02">
+                  Add +
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -636,6 +699,18 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         const target = e.target;
         if (!(target instanceof HTMLElement)) return;
 
+        if (target.dataset.carouselAdd) {
+          const id = target.dataset.carouselAdd;
+          const item = itemMap.get(id);
+          if (!item) return;
+          const portion = item.half !== null ? 'half' : 'full';
+          const key = `${id}__${portion}`;
+          cart[key] = (cart[key] || 0) + 1;
+          saveCart();
+          renderCartUI();
+          return;
+        }
+
         if (target.classList.contains('add-btn')) {
           const ctrl = target.closest('.portion-ctrl');
           if (!ctrl) return;
@@ -818,6 +893,15 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
 
         const url = `${whatsappBase}?text=${encodeURIComponent(lines.join('\n'))}`;
         window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // Carousel prev/next buttons
+      const carousel = document.getElementById('food-carousel');
+      document.getElementById('carousel-prev')?.addEventListener('click', () => {
+        carousel?.scrollBy({ left: -210, behavior: 'smooth' });
+      });
+      document.getElementById('carousel-next')?.addEventListener('click', () => {
+        carousel?.scrollBy({ left: 210, behavior: 'smooth' });
       });
 
       // Initial render

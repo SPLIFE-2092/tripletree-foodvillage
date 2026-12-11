@@ -130,7 +130,44 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
     </div>
 
     <!-- Main Content -->
-    <main class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+    <main class="max-w-2xl mx-auto px-4 pt-4 space-y-6">
+      <!-- Warm Hero Section -->
+      <section class="rounded-3xl bg-gradient-to-br from-orange-600 via-orange-600 to-amber-600 text-white p-5 sm:p-6 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-orange-100">
+          Shahpur, Bhojpur • 10 AM – 10 PM
+        </p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+          Welcome to {restaurant.name}
+        </h1>
+        <p class="text-xs sm:text-sm text-orange-50 mt-2 leading-relaxed max-w-xl">
+          Freshly prepared Veg &amp; Non-Veg dishes, Momos, South Indian, Biryani &amp; Tandoori specials — made for family dinners, friend hangouts, and quick parcels.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <a
+            href="#menu-list"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-orange-700 hover:bg-orange-50 transition"
+          >
+            Explore Menu ↓
+          </a>
+          <a
+            href={`${whatsappBase}?text=${encodeURIComponent('Namaste TripleTree Foodvillage, mujhe table/order ke baare mein puchna hai.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition"
+          >
+            💬 Order on WhatsApp
+          </a>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-2xs" aria-label="About Us">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-orange-700">About Us</h2>
+        <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">
+          Located at <strong>{restaurant.address}</strong>, TripleTree Foodvillage brings together North Indian, Chinese, South Indian, and Tandoori favorites under one roof — with Dine-In, Takeaway, and Home Delivery across Shahpur.
+        </p>
+      </section>
+
       <!-- 4-Button Visual Offerings Grid -->
       <section aria-label="Popular Offerings">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="offerings-grid">
@@ -278,6 +315,31 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       <div id="empty-state" class="hidden text-center py-10 text-stone-500 text-sm">
         Koi dish nahi mili. Filter clear karke dobara dekhein.
       </div>
+
+      <!-- What Our Customers Say -->
+      <section class="space-y-3" aria-label="Customer Reviews">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-stone-500 px-1">
+          What Our Customers Say
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <blockquote class="bg-white rounded-2xl border border-stone-200 p-4 shadow-2xs">
+            <p class="text-xs text-stone-700 leading-relaxed">
+              "Great casual spot in Shahpur for family dinners and hanging out with friends. Both veg and non-veg dishes are tasty and pocket-friendly."
+            </p>
+            <footer class="text-[11px] font-bold text-stone-900 mt-2">
+              ★★★★★ • Local Diner, Shahpur
+            </footer>
+          </blockquote>
+          <blockquote class="bg-white rounded-2xl border border-stone-200 p-4 shadow-2xs">
+            <p class="text-xs text-stone-700 leading-relaxed">
+              "Loved the Biryani, Paneer dishes, and quick parcel service. Easy to order on WhatsApp without waiting."
+            </p>
+            <footer class="text-[11px] font-bold text-stone-900 mt-2">
+              ★★★★★ • Regular Customer
+            </footer>
+          </blockquote>
+        </div>
+      </section>
 
       <!-- Compact Location Map -->
       <section class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-2xs" aria-label="Restaurant Location">

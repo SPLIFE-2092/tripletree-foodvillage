@@ -31,15 +31,6 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           {restaurant.name}
         </a>
         <div class="flex items-center gap-2">
-          <button
-            id="nav-cart-btn"
-            type="button"
-            aria-label="View Cart"
-            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#9e1b32] hover:bg-[#821528] text-white cursor-pointer transition shadow-2xs"
-          >
-            <span>🛒</span>
-            <span id="nav-cart-count">0</span>
-          </button>
           <a
             href={`tel:${restaurant.phones[0].replace(/\s+/g, '')}`}
             aria-label="Call 80767 72586"
@@ -498,6 +489,22 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       • Apni dukan ki website banwane ke liye WhatsApp karein
     </footer>
 
+    <!-- Floating Draggable Cart Button -->
+    <button
+      id="nav-cart-btn"
+      type="button"
+      aria-label="View Cart"
+      class="hidden fixed bottom-20 right-4 z-50 items-center gap-2 px-4 py-3 rounded-full text-sm font-extrabold bg-[#1a1d2b] text-white border-2 border-white shadow-xl cursor-grab active:cursor-grabbing select-none touch-none"
+    >
+      <svg class="w-5 h-5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1" />
+        <circle cx="20" cy="21" r="1" />
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+      </svg>
+      <span>Cart</span>
+      <span id="nav-cart-count" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white">0</span>
+    </button>
+
     <!-- 5. Sticky Bottom Hisaab Bar -->
     <div
       id="hisaab-bar"
@@ -946,7 +953,45 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         drawer.classList.add('hidden');
       }
       document.getElementById('open-drawer-btn').addEventListener('click', () => openDrawer());
-      document.getElementById('nav-cart-btn')?.addEventListener('click', () => openDrawer());
+
+      // Draggable + clickable Floating Cart Button
+      const floatCartBtn = document.getElementById('nav-cart-btn');
+      if (floatCartBtn) {
+        let isDragging = false;
+        let wasDragged = false;
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        floatCartBtn.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          wasDragged = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          const rect = floatCartBtn.getBoundingClientRect();
+          origLeft = rect.left;
+          origTop = rect.top;
+          floatCartBtn.setPointerCapture(e.pointerId);
+        });
+
+        floatCartBtn.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) wasDragged = true;
+          const maxLeft = window.innerWidth - floatCartBtn.offsetWidth - 8;
+          const maxTop = window.innerHeight - floatCartBtn.offsetHeight - 8;
+          const nextLeft = Math.max(8, Math.min(maxLeft, origLeft + dx));
+          const nextTop = Math.max(8, Math.min(maxTop, origTop + dy));
+          floatCartBtn.style.left = `${nextLeft}px`;
+          floatCartBtn.style.top = `${nextTop}px`;
+          floatCartBtn.style.right = 'auto';
+          floatCartBtn.style.bottom = 'auto';
+        });
+
+        floatCartBtn.addEventListener('pointerup', () => {
+          isDragging = false;
+          if (!wasDragged) openDrawer();
+        });
+      }
       document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
       document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
 

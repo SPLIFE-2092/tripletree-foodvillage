@@ -766,22 +766,22 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       }
 
       // Filter listeners
-      document.getElementById('search-input').addEventListener('input', (e) => {
+      document.getElementById('search-input')?.addEventListener('input', (e) => {
         searchQuery = e.target.value;
         applyFilters();
       });
 
-      document.getElementById('category-tabs').addEventListener('click', (e) => {
+      document.getElementById('category-tabs')?.addEventListener('click', (e) => {
         const btn = e.target.closest('.cat-pill');
         if (!btn) return;
         selectCategory(btn.dataset.category);
       });
 
-      document.getElementById('offerings-grid').addEventListener('click', (e) => {
+      document.getElementById('offerings-grid')?.addEventListener('click', (e) => {
         const btn = e.target.closest('.offering-btn');
         if (!btn) return;
         selectCategory(btn.dataset.offeringCat);
-        document.getElementById('menu-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('menu-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
       function selectCategory(catId) {
@@ -797,7 +797,7 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
       }
 
       // Language toggle
-      document.getElementById('lang-toggle').addEventListener('click', () => {
+      document.getElementById('lang-toggle')?.addEventListener('click', () => {
         lang = lang === 'hinglish' ? 'hindi' : 'hinglish';
         cards.forEach((card) => {
           const title = card.querySelector('.dish-title');

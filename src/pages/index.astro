@@ -670,7 +670,10 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         }
       }
       .marquee-track {
-        animation: marqueeScroll 55s linear infinite;
+        animation: marqueeScroll 140s linear infinite;
+      }
+      .marquee-card {
+        will-change: transform;
       }
     </style>
 
@@ -1051,6 +1054,27 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         renderCartUI();
         lightbox?.classList.add('hidden');
       });
+
+      // Marquee center zoom-out / side zoom-in effect
+      const marqueeWrap = document.querySelector('[aria-label="Infinite Dish Marquee"]');
+      const marqueeCards = Array.from(document.querySelectorAll('.marquee-card'));
+      function updateMarqueeScale() {
+        if (marqueeWrap && marqueeCards.length) {
+          const rect = marqueeWrap.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const halfW = rect.width / 2 || 1;
+          marqueeCards.forEach((card) => {
+            const cRect = card.getBoundingClientRect();
+            if (cRect.right < rect.left - 80 || cRect.left > rect.right + 80) return;
+            const cardCenter = cRect.left + cRect.width / 2;
+            const ratio = Math.min(1, Math.abs(cardCenter - centerX) / halfW);
+            const scale = 0.9 + ratio * 0.16; // 0.90 at center, 1.06 at sides
+            card.style.transform = `scale(${scale.toFixed(3)})`;
+          });
+        }
+        requestAnimationFrame(updateMarqueeScale);
+      }
+      requestAnimationFrame(updateMarqueeScale);
 
       // Initial render
       renderCartUI();

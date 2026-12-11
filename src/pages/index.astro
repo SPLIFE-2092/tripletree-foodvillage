@@ -169,33 +169,6 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         </div>
       </section>
 
-      <!-- 4. Birthday & Family Party Banner -->
-      <section class="rounded-2xl bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 p-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <img
-            src="/images/birthday-party.jpg"
-            alt="Birthday Celebration"
-            class="w-14 h-14 rounded-xl object-contain bg-white p-1 border border-orange-200 shrink-0"
-            loading="lazy"
-          />
-          <div class="min-w-0">
-            <p class="text-xs font-bold uppercase tracking-wider text-orange-700">
-              🎉 Birthday &amp; Family Party
-            </p>
-            <p class="text-sm font-semibold text-stone-900 mt-0.5">
-              {restaurant.party_policy.decoration_note}
-            </p>
-          </div>
-        </div>
-        <button
-          id="party-banner-btn"
-          type="button"
-          class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white cursor-pointer transition"
-        >
-          Party Inquiry →
-        </button>
-      </section>
-
       <!-- 3. Menu List (Category Accordions) -->
       <section id="menu-list" class="space-y-3" aria-label="Menu Items">
         {
@@ -746,7 +719,6 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         drawer.classList.add('hidden');
       }
       document.getElementById('open-drawer-btn').addEventListener('click', () => openDrawer());
-      document.getElementById('party-banner-btn').addEventListener('click', () => openDrawer('party'));
       document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
       document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
 

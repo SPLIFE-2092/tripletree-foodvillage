@@ -31,6 +31,15 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           {restaurant.name}
         </a>
         <div class="flex items-center gap-2">
+          <button
+            id="nav-cart-btn"
+            type="button"
+            aria-label="View Cart"
+            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#9e1b32] hover:bg-[#821528] text-white cursor-pointer transition shadow-2xs"
+          >
+            <span>🛒</span>
+            <span id="nav-cart-count">0</span>
+          </button>
           <a
             href={`tel:${restaurant.phones[0].replace(/\s+/g, '')}`}
             aria-label="Call 80767 72586"
@@ -96,21 +105,37 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           </a>
         </div>
 
-        <!-- Infinite Marquee Carousel (30+ Dishes, Tap to Open Lightbox) -->
+        <!-- Infinite Marquee Carousel (Distinct Dish Photos, Tap to Open Lightbox) -->
         <div class="mt-6 overflow-hidden relative -mx-4 px-4" aria-label="Infinite Dish Marquee">
           <div class="marquee-track flex gap-3 w-max hover:[animation-play-state:paused]">
             {
               [0, 1].map((dup) => (
                 <div class="flex gap-3 shrink-0" aria-hidden={dup === 1 ? 'true' : undefined}>
-                  {items.slice(0, 32).map((item) => {
-                    const imgSrc =
-                      item.category === 'south-indian'
+                  {items.map((item) => {
+                    const n = item.name_en.toLowerCase();
+                    const imgSrc = n.includes('momo')
+                      ? '/images/momos.png'
+                      : n.includes('dosa') || n.includes('idli')
                         ? '/images/south-indian.jpg'
-                        : item.category === 'non-veg'
+                        : n.includes('biryani') || n.includes('chicken') || n.includes('egg')
                           ? '/images/non-veg.jpg'
-                          : item.category === 'momos-rolls'
-                            ? '/images/momos.png'
-                            : '/images/indian-main.jpg';
+                          : n.includes('pizza')
+                            ? 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80'
+                            : n.includes('burger') || n.includes('vada')
+                              ? 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80'
+                              : n.includes('chowmein') || n.includes('noodle')
+                                ? 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=300&q=80'
+                                : n.includes('coffee') || n.includes('mocktail')
+                                  ? 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80'
+                                  : n.includes('ice cream')
+                                    ? 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80'
+                                    : n.includes('fries') || n.includes('potato')
+                                      ? 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80'
+                                      : n.includes('roll')
+                                        ? 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=300&q=80'
+                                        : n.includes('naan') || n.includes('roti') || n.includes('paratha')
+                                          ? 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=300&q=80'
+                                          : '/images/indian-main.jpg';
                     const priceLabel = item.half !== null ? `₹${item.half} / ₹${item.full}` : `₹${item.full}`;
                     return (
                       <button
@@ -124,7 +149,7 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
                         <img
                           src={imgSrc}
                           alt={item.name_en}
-                          class="w-24 h-20 object-contain mix-blend-multiply"
+                          class="w-24 h-20 object-cover rounded-xl"
                           loading="lazy"
                         />
                         <p class="text-[11px] font-bold text-[#1a1d2b] mt-1.5 truncate w-full">{item.name_en}</p>
@@ -707,11 +732,18 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
 
       function renderCartUI() {
         const { totalItems, subtotal } = getCartTotals();
+        const navCartBtn = document.getElementById('nav-cart-btn');
+        const navCartCount = document.getElementById('nav-cart-count');
         if (totalItems > 0) {
           hisaabBar.classList.remove('hidden');
           hisaabSummary.textContent = `${totalItems} Item${totalItems > 1 ? 's' : ''} | Total: ₹${subtotal}`;
+          navCartBtn?.classList.remove('hidden');
+          navCartBtn?.classList.add('inline-flex');
+          if (navCartCount) navCartCount.textContent = String(totalItems);
         } else {
           hisaabBar.classList.add('hidden');
+          navCartBtn?.classList.add('hidden');
+          navCartBtn?.classList.remove('inline-flex');
         }
         drawerTotal.textContent = `₹${subtotal}`;
 
@@ -911,6 +943,7 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         drawer.classList.add('hidden');
       }
       document.getElementById('open-drawer-btn').addEventListener('click', () => openDrawer());
+      document.getElementById('nav-cart-btn')?.addEventListener('click', () => openDrawer());
       document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
       document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
 

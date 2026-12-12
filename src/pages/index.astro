@@ -619,6 +619,44 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           </p>
         </div>
 
+        <!-- Pay via UPI (Zero Fee) -->
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold text-emerald-900">💳 Pay via UPI (Zero Fee)</p>
+            <button
+              id="copy-upi-btn"
+              type="button"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 cursor-pointer transition"
+            >
+              Copy: 8076772586@ybl
+            </button>
+          </div>
+          <div class="flex items-center gap-3">
+            <img
+              id="upi-qr-img"
+              src=""
+              alt="UPI Payment QR Code"
+              class="w-24 h-24 rounded-xl border border-emerald-200 bg-white p-1 shrink-0"
+            />
+            <div class="space-y-1.5 min-w-0">
+              <p class="text-[11px] text-stone-700 leading-snug">
+                Scan QR or pay <strong id="upi-amount-label">₹0</strong> to <strong>8076772586@ybl</strong>
+              </p>
+              <a
+                id="upi-deep-link"
+                href="upi://pay?pa=8076772586@ybl&pn=TripleTree%20Foodvillage&cu=INR"
+                class="inline-block px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition"
+              >
+                Open UPI App →
+              </a>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold text-stone-800 cursor-pointer pt-1">
+            <input id="upi-paid-check" type="checkbox" class="rounded text-emerald-600" />
+            <span>Payment Done (I will attach screenshot on WhatsApp)</span>
+          </label>
+        </div>
+
         <p class="text-[11px] text-stone-500">
           ℹ️ Packing / home delivery charge call ya WhatsApp par confirm honge.
         </p>
@@ -769,6 +807,15 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           navCartBtn?.classList.remove('inline-flex');
         }
         drawerTotal.textContent = `₹${subtotal}`;
+
+        // Update dynamic UPI QR & deep link
+        const upiUrl = `upi://pay?pa=8076772586@ybl&pn=TripleTree%20Foodvillage&am=${subtotal}&cu=INR`;
+        const upiQrImg = document.getElementById('upi-qr-img');
+        const upiDeepLink = document.getElementById('upi-deep-link');
+        const upiAmountLabel = document.getElementById('upi-amount-label');
+        if (upiQrImg) upiQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUrl)}`;
+        if (upiDeepLink) upiDeepLink.href = upiUrl;
+        if (upiAmountLabel) upiAmountLabel.textContent = `₹${subtotal}`;
 
         // Update card buttons
         document.querySelectorAll('.portion-ctrl').forEach((ctrl) => {
@@ -1161,6 +1208,8 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           lines.push(`• ${item.name_en} (${portion}) × ${qty} = ₹${price * qty}`);
         }
         lines.push('', `*Total (${totalItems} items): ₹${subtotal}*`);
+        const upiPaid = document.getElementById('upi-paid-check')?.checked;
+        lines.push(upiPaid ? 'Payment: Paid via UPI (Screenshot attached)' : 'Payment: Pay at Counter / Delivery');
 
         const url = `${whatsappBase}?text=${encodeURIComponent(lines.join('\n'))}`;
         window.open(url, '_blank', 'noopener,noreferrer');
@@ -1229,6 +1278,15 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         requestAnimationFrame(updateMarqueeScale);
       }
       requestAnimationFrame(updateMarqueeScale);
+
+      document.getElementById('copy-upi-btn')?.addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        try {
+          await navigator.clipboard.writeText('8076772586@ybl');
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => { btn.textContent = 'Copy: 8076772586@ybl'; }, 2000);
+        } catch {}
+      });
 
       // Initial render
       renderCartUI();

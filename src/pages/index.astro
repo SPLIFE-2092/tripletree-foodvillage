@@ -36,6 +36,14 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           />
         </a>
         <div class="flex items-center gap-2">
+          <button
+            id="lang-toggle"
+            type="button"
+            aria-label="Switch Language"
+            class="px-2.5 py-1 rounded-full text-xs font-bold border border-stone-300 bg-white hover:bg-stone-100 text-[#1a1d2b] cursor-pointer transition"
+          >
+            हिंदी
+          </button>
           <a
             href={`tel:${restaurant.phones[0].replace(/\s+/g, '')}`}
             aria-label="Call 80767 72586"
@@ -930,9 +938,103 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
         applyFilters();
       }
 
-      // Language toggle
-      document.getElementById('lang-toggle')?.addEventListener('click', () => {
-        lang = lang === 'hinglish' ? 'hindi' : 'hinglish';
+      // Full Hindi / English Toggle
+      const i18nMap = {
+        en: {
+          heroTitle: 'Welcome To',
+          heroSub: 'Discover the perfect blend of authentic Indian flavors, Momos, South Indian & Tandoori specials in the heart of Shahpur, Bhojpur.',
+          orderNow: 'Order Now',
+          searchPh: 'Search dish...',
+          off1: 'Momos & Snacks',
+          off2: 'Indian Main',
+          off3: 'South Indian',
+          off4: 'Non-Veg & Biryani',
+          sigTitle: 'Signature Dishes',
+          sigSub: 'Most Loved in Shahpur',
+          revTitle: 'What Our Customers Say',
+          locTitle: 'Location — Shahpur, Bhojpur',
+          openMaps: 'Open in Maps →',
+          qrTitle: 'Scan to Open Digital Menu',
+          qrBtn: 'Download QR',
+          billTitle: 'Your Bill (Hisaab)',
+          totalLbl: 'Total Amount',
+          modeLbl: 'Order Mode',
+          nameLbl: 'Your Name',
+          tableLbl: 'Table Number (Optional)',
+          noteLbl: 'Landmark / Mohalla or Arrival Time',
+          waOrder: '💬 Send Order on WhatsApp',
+          callOrder: '📞 Direct Call',
+          emptyMsg: 'No dish found. Try clearing your search.'
+        },
+        hi: {
+          heroTitle: 'स्वागत है',
+          heroSub: 'शाहपुर, भोजपुर के दिल में असली भारतीय स्वाद, मोमोज, साउथ इंडियन और तंदूरी स्पेशल का बेहतरीन संगम।',
+          orderNow: 'ऑर्डर करें',
+          searchPh: 'डिश खोजें...',
+          off1: 'मोमोज और स्नैक्स',
+          off2: 'इंडियन मेन कोर्स',
+          off3: 'साउथ इंडियन',
+          off4: 'नॉन-वेज और बिरयानी',
+          sigTitle: 'स्पेशल डिशेज़',
+          sigSub: 'शाहपुर में सबसे पसंदीदा',
+          revTitle: 'ग्राहकों की राय',
+          locTitle: 'लोकेशन — शाहपुर, भोजपुर',
+          openMaps: 'मैप्स में खोलें →',
+          qrTitle: 'डिजिटल मेन्यू स्कैन करें',
+          qrBtn: 'QR डाउनलोड करें',
+          billTitle: 'आपका बिल (हिसाब)',
+          totalLbl: 'कुल राशि',
+          modeLbl: 'ऑर्डर का तरीका',
+          nameLbl: 'आपका नाम',
+          tableLbl: 'टेबल नंबर (वैकल्पिक)',
+          noteLbl: 'लैंडमार्क / मोहल्ला या आने का समय',
+          waOrder: '💬 व्हाट्सएप पर ऑर्डर भेजें',
+          callOrder: '📞 सीधे कॉल करें',
+          emptyMsg: 'कोई डिश नहीं मिली। सर्च साफ़ करके देखें।'
+        }
+      };
+
+      function applyLanguage(nextLang) {
+        lang = nextLang;
+        const t = i18nMap[lang === 'hindi' ? 'hi' : 'en'];
+        const toggleBtn = document.getElementById('lang-toggle');
+        if (toggleBtn) toggleBtn.textContent = lang === 'hindi' ? 'English' : 'हिंदी';
+
+        const h1 = document.querySelector('h1');
+        if (h1) {
+          h1.innerHTML = `${t.heroTitle} <span class="text-[#9e1b32] underline decoration-[#9e1b32]/20 decoration-4 underline-offset-4">TripleTree Foodvillage</span>`;
+        }
+        const heroP = h1?.nextElementSibling;
+        if (heroP) heroP.textContent = t.heroSub;
+        const orderBtn = document.querySelector('a[href="#menu-list"]');
+        if (orderBtn) orderBtn.textContent = t.orderNow;
+        const searchEl = document.getElementById('search-input');
+        if (searchEl) searchEl.placeholder = t.searchPh;
+
+        const offSpans = document.querySelectorAll('#offerings-grid .offering-btn span');
+        if (offSpans[0]) offSpans[0].textContent = t.off1;
+        if (offSpans[1]) offSpans[1].textContent = t.off2;
+        if (offSpans[2]) offSpans[2].textContent = t.off3;
+        if (offSpans[3]) offSpans[3].textContent = t.off4;
+
+        const sigSec = document.querySelector('[aria-label="Signature Dishes Carousel"]');
+        if (sigSec) {
+          const h2 = sigSec.querySelector('h2');
+          const p = sigSec.querySelector('p');
+          if (h2) h2.textContent = t.sigTitle;
+          if (p) p.textContent = t.sigSub;
+        }
+        const revH2 = document.querySelector('[aria-label="Customer Reviews"] h2');
+        if (revH2) revH2.textContent = t.revTitle;
+
+        const emptyEl = document.getElementById('empty-state');
+        if (emptyEl) emptyEl.textContent = t.emptyMsg;
+
+        const billH3 = document.querySelector('#checkout-drawer h3');
+        if (billH3) billH3.textContent = t.billTitle;
+        const waBtn = document.getElementById('whatsapp-order-btn');
+        if (waBtn) waBtn.textContent = t.waOrder;
+
         cards.forEach((card) => {
           const title = card.querySelector('.dish-title');
           if (title) {
@@ -946,6 +1048,10 @@ const whatsappBase = `https://wa.me/${restaurant.primary_whatsapp}`;
           title.textContent = lang === 'hindi' ? title.dataset.nameHi : title.dataset.nameEn;
         });
         renderCartUI();
+      }
+
+      document.getElementById('lang-toggle')?.addEventListener('click', () => {
+        applyLanguage(lang === 'hinglish' ? 'hindi' : 'hinglish');
       });
 
       // Drawer open/close
